@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elizabeth Cafe & Larder — Tauranga</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-serif: 'EB Garamond', serif;
+      --font-sans: 'Inter', sans-serif;
+      --bg-color: #1a1714;
+      --text-main: #f5f3ef;
+      --text-muted: #a49e96;
+      --accent-color: #d1b490;
+      --border-color: rgba(245, 243, 239, 0.1);
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+    
+    h1, h2, h3, h4, .serif {
+      font-family: var(--font-serif);
+      font-weight: 400;
+    }
+    
+    a { text-decoration: none; color: inherit; }
+    
+    /* Header */
+    .masthead {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      padding: 1.5rem 2rem; display: flex;
+      justify-content: space-between; align-items: center;
+      mix-blend-mode: difference; color: #fff;
+      transition: background 0.3s, backdrop-filter 0.3s;
+    }
+    .masthead__logo { font-family: var(--font-sans); font-size: 1.2rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; }
+    .masthead__nav { display: flex; gap: 2rem; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; }
+    .masthead__nav a { transition: color 0.3s ease; }
+    .masthead__nav a:hover { color: var(--accent-color); }
+    .masthead__btn { border: 1px solid rgba(255, 255, 255, 0.3); padding: 0.6rem 1.5rem; border-radius: 4px; transition: all 0.3s ease; }
+    .masthead__btn:hover { background-color: #fff; color: #000; }
+    
+    /* Hero */
+    .hero { height: 100vh; width: 100%; position: relative; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+    .hero__bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('./assets/cafe_hero.jpg'); background-size: cover; background-position: center; background-attachment: fixed; z-index: -2; }
+    .hero__overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, rgba(26,23,20,0.3) 0%, rgba(26,23,20,0.6) 80%, rgba(26,23,20,1) 100%); z-index: -1; }
+    .hero__content { max-width: 800px; padding: 2rem; }
+    .hero__title { font-size: clamp(3rem, 8vw, 6rem); line-height: 1.1; margin-bottom: 1.5rem; font-style: italic; }
+    .hero__subtitle { font-size: 1.1rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-color); margin-bottom: 3rem; }
+    
+    /* Sections */
+    .section { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+    .divider { border-top: 1px solid var(--border-color); margin: 2rem 0; }
+    
+    /* Philosophy */
+    .notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4rem; margin-top: 4rem; }
+    .note__num { font-family: var(--font-serif); font-size: 2rem; color: var(--accent-color); margin-bottom: 1rem; font-style: italic; }
+    .note__title { font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1rem; }
+    .note__body { color: var(--text-muted); line-height: 1.8; }
+    
+    /* Menus */
+    .menu-container { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 4rem; }
+    .menu-category { margin-bottom: 4rem; }
+    .menu-category h3 { font-size: 2rem; font-style: italic; color: var(--accent-color); margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; }
+    .menu-item { margin-bottom: 1.5rem; }
+    .menu-item-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem; }
+    .menu-item-name { font-size: 1.1rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
+    .menu-item-price { color: var(--accent-color); font-family: var(--font-serif); font-size: 1.2rem; }
+    .menu-item-desc { color: var(--text-muted); font-size: 0.9rem; }
+    .dietary { font-size: 0.75rem; color: var(--accent-color); margin-left: 0.5rem; letter-spacing: 1px; }
+
+    /* Teaser/Image Block */
+    .teaser { display: grid; grid-template-columns: 1fr; gap: 2rem; margin: 4rem 0; }
+    .teaser__image { width: 100%; height: 400px; object-fit: cover; border-radius: 4px; }
+    
+    /* Reviews */
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem; }
+    .review-card { padding: 2rem; border: 1px solid var(--border-color); border-radius: 4px; background: rgba(255,255,255,0.02); }
+    .stars { color: var(--accent-color); margin-bottom: 1rem; font-size: 1.2rem; }
+    .review-text { font-family: var(--font-serif); font-style: italic; font-size: 1.1rem; color: var(--text-main); margin-bottom: 1.5rem; line-height: 1.6; }
+    .review-author { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+    /* Booking Form */
+    .booking-form { max-width: 600px; margin: 0 auto; display: grid; gap: 1.5rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-group label { font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); }
+    .form-control { padding: 1rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); color: var(--text-main); font-family: var(--font-sans); border-radius: 4px; }
+    .form-control:focus { outline: none; border-color: var(--accent-color); }
+    .btn-submit { background: var(--accent-color); color: var(--bg-color); border: none; padding: 1rem; font-size: 1rem; text-transform: uppercase; letter-spacing: 2px; cursor: pointer; transition: all 0.3s ease; border-radius: 4px; font-weight: 500; }
+    .btn-submit:hover { background: #fff; }
+
+    /* Map */
+    .map-container { width: 100%; height: 450px; margin-top: 3rem; filter: grayscale(80%) invert(90%) hue-rotate(180deg); opacity: 0.8; transition: all 0.4s ease; border-radius: 4px; overflow: hidden; }
+    .map-container:hover { filter: grayscale(20%); opacity: 1; }
+    
+    /* Footer */
+    .footer { border-top: 1px solid var(--border-color); padding: 6rem 2rem 4rem; text-align: center; }
+    .footer__brand { font-family: var(--font-serif); font-size: 3rem; margin-bottom: 2rem; font-style: italic; }
+    .footer__info { color: var(--text-muted); line-height: 2; margin-bottom: 3rem; }
+    
+    @media (max-width: 768px) {
+      .masthead__nav { display: none; }
+      .menu-container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="masthead">
+    <a href="#" class="masthead__logo">Elizabeth Cafe</a>
+    <nav class="masthead__nav">
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#book" class="masthead__btn">Book a Table</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero__bg"></div>
+      <div class="hero__overlay"></div>
+      <div class="hero__content">
+        <div class="hero__subtitle">Tauranga, New Zealand</div>
+        <h1 class="hero__title">From the heart,<br>with taste.</h1>
+      </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section class="section" id="about">
+      <div class="serif" style="color: var(--accent-color); font-style: italic; font-size: 1.5rem;">— Notes from the kitchen</div>
+      <div class="divider"></div>
+      <div class="notes-grid">
+        <div class="note">
+          <div class="note__num">01</div>
+          <div class="note__title">Local Produce</div>
+          <div class="note__body">Every dish is crafted using the freshest local ingredients. We believe in honest, vibrant flavors that represent the Bay of Plenty.</div>
+        </div>
+        <div class="note">
+          <div class="note__num">02</div>
+          <div class="note__title">Organic Coffee</div>
+          <div class="note__body">Proudly pouring Kokako Organic Coffee. Our baristas ensure every cup of the Aotea blend is perfectly extracted for your morning ritual.</div>
+        </div>
+        <div class="note">
+          <div class="note__num">03</div>
+          <div class="note__title">Hospitality</div>
+          <div class="note__body">You arrive, and we take care of the rest. A warm environment, welcoming smiles, and a dining room that feels like home.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="section" id="menu">
+      <div class="serif" style="color: var(--accent-color); font-style: italic; font-size: 1.5rem;">— Curated Menus</div>
+      <div class="divider"></div>
+      
+      <div class="teaser">
+        <img src="./assets/signature_dish.jpg" alt="Signature Dish" class="teaser__image">
+      </div>
+
+      <div class="menu-container">
+        <!-- Column 1 -->
+        <div>
+          <div class="menu-category">
+            <h3>Breakfast & Lunch</h3>
+            <div class="menu-item">
+              <div class="menu-item-header">
+                <span class="menu-item-name">Eggs Benedict <span class="dietary">GF V*</span></span>
+                <span class="menu-item-price">$24</span>
+              </div>
+              <div class="menu-item-desc">Poached free-range eggs, house hollandaise, served on a crisp potato and herb rosti.</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-header">
+                <span class="menu-item-name">Crispy Snapper Taco <span class="dietary">DF</span></span>
+                <span class="menu-item-price">$26</span>
+              </div>
+              <div class="menu-item-desc">Local snapper, fresh slaw, jalapeño crema, soft corn tortillas.</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-header">
+                <span class="menu-item-name">Avocado Toast <span class="dietary">V VE*</span></span>
+                <span class="menu-item-price">$21</span>
+              </div>
+              <div class="menu-item-desc">Smashed avocado, heirloom tomatoes, toasted seeds, sourdough.</div>
+            </div>
+          </div>
+
+          <div class="menu-category">
+            <h3>Kids Menu</h3>
+            <div class="menu-item">
+              <div class="menu-item-header">
+                <span class="menu-item-name">Mini Pancakes <span class="dietary">V</span></span>
+                <span class="menu-item-price">$12</span>
+              </div>
+              <div class="menu-item-desc">Maple syrup, fresh berries, vanilla cream.</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-header">
+                <span class="menu-item-name">Chicken Bites</span>
+                <span class="menu-item-price">$14</span>
+              </div>
+              <div class="menu-item-desc">Free-range chicken, shoestring fries, tomato sauce.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2 -->
+        <div>
+          <div class="menu-category">
+            <h3>Drinks</h3>
+            <div class="menu-item">
+              <div class="menu-item-header">
+                <span class="menu-item-name">Kokako Organic Coffee</span>
+                <span class="menu-item-price">$5.5+</span>
+              </div>
+              <div class="menu-item-desc">Aotea blend. Espresso, Flat White, Latte, Cappuccino.</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-header">
+                <span class="menu-item-name">The Nut Job Smoothie <span class="dietary">VE GF</span></span>
+                <span class="menu-item-price">$11</span>
+              </div>
+              <div class="menu-item-desc">Cacao, banana, peanut butter, almond milk, dates.</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-header">
+                <span class="menu-item-name">Organic Teas</span>
+                <span class="menu-item-price">$6</span>
+              </div>
+              <div class="menu-item-desc">Earl Grey, English Breakfast, Peppermint, Green.</div>
+            </div>
+          </div>
+
+          <div class="menu-category">
+            <h3>Cabinet & Catering</h3>
+            <div class="menu-item">
+              <div class="menu-item-header">
+                <span class="menu-item-name">Fresh Baked Goods</span>
+                <span class="menu-item-price">Varies</span>
+              </div>
+              <div class="menu-item-desc">Daily selection of sweet treats, Turkish-style goods, and savory pastries available at the counter.</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-header">
+                <span class="menu-item-name">Event Catering</span>
+                <span class="menu-item-price">POA</span>
+              </div>
+              <div class="menu-item-desc">Tailored catering menus for corporate events, parties, and gatherings. Contact us to discuss.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google Reviews Section -->
+    <section class="section" id="reviews">
+      <div class="serif" style="color: var(--accent-color); font-style: italic; font-size: 1.5rem;">— What they say</div>
+      <div class="divider"></div>
+      
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Absolutely the best cafe in Tauranga! The eggs benedict on the potato rosti is to die for, and the coffee is always perfect."</p>
+          <div class="review-author">Sarah M. · Google Reviews</div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Incredible vibe, very elegant and relaxing. The cabinet food is fresh and the staff are wonderfully hospitable. A must-visit."</p>
+          <div class="review-author">James T. · Google Reviews</div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Their 'Nut Job' smoothie is my favorite thing ever. Great spot for weekend brunch with the family, highly recommended."</p>
+          <div class="review-author">Emma L. · Google Reviews</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Book a Table Section -->
+    <section class="section" id="book">
+      <div class="serif" style="color: var(--accent-color); font-style: italic; font-size: 1.5rem; text-align: center;">— Reservations</div>
+      <div class="divider" style="max-width: 600px; margin: 2rem auto;"></div>
+      
+      <form class="booking-form" onsubmit="event.preventDefault(); alert('Booking request sent! This is a demo.');">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" class="form-control" placeholder="Your Name" required>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" class="form-control" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" class="form-control" placeholder="Phone Number" required>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+          <div class="form-group">
+            <label for="date">Date</label>
+            <input type="date" id="date" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="guests">Guests</label>
+            <select id="guests" class="form-control">
+              <option>1 Person</option>
+              <option>2 People</option>
+              <option>3 People</option>
+              <option>4 People</option>
+              <option>5+ People</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-submit" style="margin-top: 1rem;">Request Table</button>
+      </form>
+    </section>
+
+    <!-- Google Map / Location -->
+    <section class="section" id="location" style="padding-bottom: 0;">
+      <div class="serif" style="color: var(--accent-color); font-style: italic; font-size: 1.5rem;">— Find Us</div>
+      <div class="divider"></div>
+      <!-- Embedded Google Map using standard iframe, styled for dark mode -->
+      <iframe class="map-container" 
+        src="https://maps.google.com/maps?q=247%20Cameron%20Road,%20Tauranga&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="footer__brand">Elizabeth Cafe & Larder</div>
+    <div class="footer__info">
+      247 Cameron Road, Tauranga<br>
+      Tuesday – Sunday, Breakfast & Lunch<br>
+      <a href="mailto:hello@elizabethcafe.co.nz" style="color: var(--accent-color); margin-top: 1rem; display: block;">hello@elizabethcafe.co.nz</a>
+    </div>
+  </footer>
+
+  <script>
+    // Simple script to handle scroll effects
+    window.addEventListener('scroll', () => {
+      const masthead = document.querySelector('.masthead');
+      if (window.scrollY > 50) {
+        masthead.style.background = 'rgba(26,23,20,0.9)';
+        masthead.style.backdropFilter = 'blur(10px)';
+      } else {
+        masthead.style.background = 'transparent';
+        masthead.style.backdropFilter = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
