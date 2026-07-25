@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catering — Elizabeth Cafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <header class="masthead">
+    <a href="index.html" class="masthead__logo">Elizabeth Cafe</a>
+    <nav class="masthead__nav">
+      <a href="index.html">Home</a>
+      <a href="catering.html" style="color: var(--accent-color);">Catering</a>
+      <a href="weddings.html">Weddings</a>
+      <a href="gallery.html">Gallery</a>
+    </nav>
+    <a href="#inquiry" class="masthead__btn">Inquire Now</a>
+  </header>
+
+  <main>
+    <section class="hero hero--small">
+      <div class="hero__bg" style="background-image: url('./assets/corporate_catering.jpg');"></div>
+      <div class="hero__overlay"></div>
+      <div class="hero__content">
+        <h1 class="hero__title" style="font-size: 4rem;">Catering Services</h1>
+        <div class="hero__subtitle">Corporate, Events, & Location Catering</div>
+      </div>
+    </section>
+
+    <!-- Delivery Info -->
+    <section class="section" style="padding-bottom: 2rem; text-align: center;">
+      <div class="serif" style="color: var(--accent-color); font-style: italic; font-size: 1.5rem;">— Delivery Information</div>
+      <div class="divider" style="max-width: 600px; margin: 1rem auto 2rem;"></div>
+      <p style="color: var(--text-muted); max-width: 800px; margin: 0 auto;">Next day delivery available. Minimum $100 + GST per order.<br>Fresh daily catering made to order, beautifully presented in biodegradable packaging.</p>
+    </section>
+
+    <!-- Catering Categories -->
+    <section class="section" style="padding-top: 2rem;">
+      <div class="menu-container" style="margin-top: 2rem;">
+        <!-- Column 1 -->
+        <div>
+          <div class="menu-category">
+            <h3>Corporate Catering</h3>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.6;">At Elizabeth Cafe, we understand that great food fuels great ideas. Our corporate catering services are designed to impress clients, energize teams, and elevate every workplace event.</p>
+            <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Morning & Afternoon Teas</span></div></div>
+            <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Working Lunches</span></div></div>
+            <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Canapés & After 5's</span></div></div>
+          </div>
+          
+          <div class="menu-category">
+            <h3>Sports Team Catering</h3>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.6;">Nutritious, filling, and delicious catering tailored for traveling sports teams. From high-carb pastas to lean protein boxes, we fuel performance.</p>
+          </div>
+        </div>
+
+        <!-- Column 2 -->
+        <div>
+          <div class="menu-category">
+            <h3>Event & Location Catering</h3>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.6;">Whether you're celebrating a major milestone, moving into a new home, or simply gathering with friends and family, our event catering is unforgettable.</p>
+            <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Buffets & Hot Dishes</span></div></div>
+            <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Party-sized Salads & Platters</span></div></div>
+            <div class="menu-item"><div class="menu-item-header"><span class="menu-item-name">Picnic Boxes</span></div></div>
+          </div>
+          
+          <div class="menu-category">
+            <h3>Memorials & Funerals</h3>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.6;">Respectful, unobtrusive catering for life's difficult moments. We handle the food so you can focus on family.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inquiry Form -->
+    <section class="section" id="inquiry" style="padding-top: 0;">
+      <div class="serif" style="color: var(--accent-color); font-style: italic; font-size: 1.5rem; text-align: center;">— Order Inquiry</div>
+      <div class="divider" style="max-width: 600px; margin: 2rem auto;"></div>
+      
+      <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">Fill out the form below with your requirements and we will reply within 24 hours with a custom quote.</p>
+
+      <form class="booking-form" onsubmit="event.preventDefault(); alert('Inquiry sent! This is a demo.');">
+        <div class="form-group">
+          <label for="company">Company / Event Name</label>
+          <input type="text" id="company" class="form-control" placeholder="Company Name (if applicable)">
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+          <div class="form-group">
+            <label for="name">Contact Name</label>
+            <input type="text" id="name" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" class="form-control" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" class="form-control" required>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+          <div class="form-group">
+            <label for="date">Event Date</label>
+            <input type="date" id="date" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="guests">Number of Guests</label>
+            <input type="number" id="guests" class="form-control" placeholder="e.g. 50" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="type">Catering Type Required</label>
+          <select id="type" class="form-control">
+            <option>Corporate Lunch</option>
+            <option>Morning/Afternoon Tea</option>
+            <option>Buffet / Event</option>
+            <option>Platters / Canapes</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Additional Details (Dietary requirements, address, etc.)</label>
+          <textarea id="message" class="form-control" rows="4"></textarea>
+        </div>
+        <button type="submit" class="btn-submit" style="margin-top: 1rem;">Submit Inquiry</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__brand">Elizabeth Cafe & Larder</div>
+    <div class="footer__info">
+      247 Cameron Road, Tauranga<br>
+      Tuesday – Sunday, Breakfast & Lunch<br>
+      <a href="mailto:hello@elizabethcafe.co.nz" style="color: var(--accent-color); margin-top: 1rem; display: inline-block;">hello@elizabethcafe.co.nz</a>
+    </div>
+    
+    <!-- Newsletter -->
+    <div style="margin-top: 2rem;">
+      <div class="serif" style="font-size: 1.2rem; color: var(--accent-color); margin-bottom: 0.5rem;">Join our mailing list</div>
+      <form class="newsletter" onsubmit="event.preventDefault(); alert('Subscribed!');">
+        <input type="email" placeholder="Email Address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      const masthead = document.querySelector('.masthead');
+      if (window.scrollY > 50) {
+        masthead.classList.add('solid');
+      } else {
+        masthead.classList.remove('solid');
+      }
+    });
+  </script>
+</body>
+</html>
