@@ -20,6 +20,9 @@
       <a href="gallery.html">Gallery</a>
     </nav>
     <a href="#inquiry" class="masthead__btn">Inquire Now</a>
+    <div class="hamburger">
+      <span></span><span></span><span></span>
+    </div>
   </header>
 
   <main>
@@ -158,6 +161,16 @@
         masthead.classList.remove('solid');
       }
     });
+
+    // Hamburger menu toggle
+    const hamburger = document.querySelector('.hamburger');
+    const nav = document.querySelector('.masthead__nav');
+    if (hamburger) {
+      hamburger.addEventListener('click', () => {
+        nav.classList.toggle('nav-active');
+        hamburger.classList.toggle('toggle');
+      });
+    }
   </script>
 </body>
 </html>

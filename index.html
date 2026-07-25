@@ -20,6 +20,9 @@
       <a href="gallery.html">Gallery</a>
     </nav>
     <a href="#book" class="masthead__btn">Book a Table</a>
+    <div class="hamburger">
+      <span></span><span></span><span></span>
+    </div>
   </header>
 
   <main>
@@ -265,6 +268,16 @@
         masthead.style.backdropFilter = 'none';
       }
     });
+
+    // Hamburger menu toggle
+    const hamburger = document.querySelector('.hamburger');
+    const nav = document.querySelector('.masthead__nav');
+    if (hamburger) {
+      hamburger.addEventListener('click', () => {
+        nav.classList.toggle('nav-active');
+        hamburger.classList.toggle('toggle');
+      });
+    }
   </script>
 </body>
 </html>
